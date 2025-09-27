@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Gaurav Bhai 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #bae6fd, #fef9c3);
+      transition: background 3s ease-in-out;
+    }.container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 2;
+  text-align: center;
+}
+
+.countdown {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 20px auto;
+}
+
+.countdown svg {
+  transform: rotate(-90deg);
+  width: 160px;
+  height: 160px;
+}
+
+.countdown circle {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.countdown .bg {
+  stroke: #e2e8f0;
+}
+
+.countdown .progress {
+  stroke: #0ea5e9;
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.countdown-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+.message {
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #f97316, #a78bfa, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 10px;
+}
+
+.emojis span {
+  position: absolute;
+  font-size: 28px;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-200px); }
+  100% { transform: translateY(0); }
+}
+
+.footer {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+  color: #ff4da6;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  animation: rise 10s infinite ease-in;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.4; }
+  100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+
+.datetime {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="datetime">
+      <div id="date"></div>
+      <div id="time" style="font-size: 1.3rem; font-weight: bold;"></div>
+    </div><div class="countdown">
+  <svg>
+    <circle class="bg" cx="80" cy="80" r="50" />
+    <circle class="progress" cx="80" cy="80" r="50" />
+  </svg>
+  <div class="countdown-text" id="count">5</div>
+</div>
+
+<h1 style="color:#0b2447;">Happy Birthday, Gaurav Bhai! 🎉</h1>
+<p class="message">[  मै विशाल तिवारी आज के शुभ दिन के अवसर पर स्वागत करता हु आज के खास दिन पर  मेरी तरफ से ढेर सारा उपहार ! ]</p>
+<p style="margin-top:8px;font-size:0.9rem;">Visit date: <b>28 September 2025</b></p>
+
+<div class="emojis" id="emojis"></div>
+
+  </div>  <div class="footer">[ पार्टी के देने के लिए अपने दोस्त से मिले🙃😊 ]</div>  <script>
+    // Countdown logic
+    let count = 5;
+    const countEl = document.getElementById('count');
+    const progressEl = document.querySelector('.progress');
+    const circumference = 2 * Math.PI * 50;
+    progressEl.style.strokeDasharray = circumference;
+
+    function updateCountdown() {
+      countEl.textContent = count;
+      const offset = circumference - (count / 5) * circumference;
+      progressEl.style.strokeDashoffset = offset;
+      if (count === 0) {
+        document.body.style.background = 'linear-gradient(to bottom,#bae6fd,#f97316)';
+        launchEmojis();
+        clearInterval(timer);
+      }
+      count--;
+    }
+    let timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Emojis animation
+    function launchEmojis() {
+      const emojiList = ["🎂","💐","🥳","🧁","🎊","🎉","🎶","🎵","🎺","👑","🎊","💌","🕯️","🧡","🌞","🌷"];
+      const container = document.getElementById('emojis');
+      for (let i=0;i<30;i++){
+        const span = document.createElement('span');
+        span.textContent = emojiList[i % emojiList.length];
+        span.style.left = Math.random()*90 + '%';
+        span.style.top = Math.random()*80 + '%';
+        span.style.animationDuration = (4+Math.random()*6)+'s';
+        container.appendChild(span);
+      }
+    }
+
+    // Bubbles background
+    for(let i=0;i<15;i++){
+      const b=document.createElement('div');
+      b.className='bubble';
+      const size=20+Math.random()*60;
+      b.style.width=size+'px';
+      b.style.height=size+'px';
+      b.style.left=Math.random()*100+'%';
+      b.style.animationDuration=(6+Math.random()*8)+'s';
+      document.body.appendChild(b);
+    }
+
+    // Date & Time update (India)
+    function updateDateTime(){
+      const now=new Date();
+      const optionsDate={year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Kolkata'};
+      const optionsTime={hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Kolkata'};
+      document.getElementById('date').textContent=now.toLocaleDateString('hi-IN',optionsDate);
+      document.getElementById('time').textContent=now.toLocaleTimeString('hi-IN',optionsTime);
+    }
+    setInterval(updateDateTime,1000);
+    updateDateTime();
+  </script></body>
+</html>
